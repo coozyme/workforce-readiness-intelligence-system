@@ -11,7 +11,7 @@ __pycache__/
 *.db-wal
 *.sqlite
 *.sqlite3
-wris_poc.db*
+wris.db*
 
 # Security: Credentials & environment files
 .env

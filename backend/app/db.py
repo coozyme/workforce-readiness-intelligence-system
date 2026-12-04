@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-DB_PATH = Path(__file__).resolve().parent.parent / "wris_poc.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "wris.db"
 
 
 def now_iso() -> str:
