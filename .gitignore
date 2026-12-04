@@ -1,0 +1,40 @@
+# Security: Credentials, secrets, and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials*.json
+*service_account*.json
+
+# Security: Runtime & operational databases (seed logic lives in backend/app/db.py)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+wris_poc.db*
+
+# Python / Backend
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs & OS
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
