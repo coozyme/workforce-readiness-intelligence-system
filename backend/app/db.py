@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-DB_PATH = Path(__file__).resolve().parent.parent / "wris.db"
+DB_PATH = Path(os.environ.get("WRIS_DB_PATH") or (Path(__file__).resolve().parent.parent / "wris.db"))
 
 
 def now_iso() -> str:
@@ -15,6 +16,7 @@ def now_iso() -> str:
 
 
 def get_conn() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn

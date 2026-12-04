@@ -95,6 +95,14 @@ WRIS combines a standardized **Psychomotor Vigilance Test (PVT)**, **quality-gat
 
 > **Automatic Database Setup:** On startup, `backend/app/db.py` automatically creates `backend/wris.db` (if missing) and seeds sample employees, baselines, governed rules, assessments, FRMS hazards, and audit logs. To reset the database to its initial seeded state, delete `backend/wris.db` and restart `./run.sh`.
 
+### 2. Run with Docker Compose
+```bash
+docker compose up --build
+```
+- **Frontend UI (Nginx):** `http://localhost:5173` (proxies `/api/*` and `/ws/*` to `backend:8000`)
+- **Backend API:** `http://localhost:8000`
+- **Persistent Database Volume:** `wris_data` mounted at `/app/data/wris.db` (via `WRIS_DB_PATH`).
+
 ---
 
 ## Verification & Testing

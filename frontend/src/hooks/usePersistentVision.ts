@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VisionMetricsInput } from '../types';
 
-const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://127.0.0.1:8000') + '/ws/vision';
+function resolveWsUrl(): string {
+  const configured = import.meta.env.VITE_WS_URL;
+  if (configured === 'auto' || (!configured && import.meta.env.VITE_API_URL?.startsWith('/'))) {
+    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${proto}//${window.location.host}/ws/vision`;
+  }
+  return (configured || 'ws://127.0.0.1:8000') + '/ws/vision';
+}
+
+const WS_BASE = resolveWsUrl();
 
 export const DEFAULT_UNAVAILABLE_VISION: VisionMetricsInput = {
   available: false,
